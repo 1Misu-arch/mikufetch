@@ -5,7 +5,7 @@ fn main() {
     let os = os_content
     .lines()
     .find_map(|line| line.strip_prefix("PRETTY_NAME="))
-    .map(|val| val.trim_matches('"'))
+    .map(|val| val.trim_matches(&['"', '\'']))
     .unwrap_or("unknown");
 
     let kernel = fs::read_to_string("/proc/sys/kernel/osrelease").unwrap();
